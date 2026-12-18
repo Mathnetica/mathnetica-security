@@ -1,21 +1,15 @@
 import Link from "next/link";
 import { PageHero } from "@/components/editorial/page-hero";
 import { Container } from "@/components/ui/container";
-import { capabilities } from "@/config/capabilities";
-import { researchAreas } from "@/config/research";
-import { getPublishedArticles } from "@/lib/content/articles";
+import { buildSearchDocuments } from "@/lib/search/documents";
 import { createMetadata } from "@/lib/seo/metadata";
 
 export const metadata = createMetadata({
   title: "Search",
   description: "Search Mathnetica capabilities, research and intelligence.",
   path: "/search",
+  noIndex: true,
 });
-
-function matches(query: string, ...fields: string[]) {
-  const q = query.toLowerCase();
-  return fields.some((f) => f.toLowerCase().includes(q));
-}
 
 export default async function SearchPage({
   searchParams,
@@ -23,68 +17,82 @@ export default async function SearchPage({
   searchParams: Promise<{ q?: string }>;
 }) {
   const { q = "" } = await searchParams;
-  const query = q.trim();
-
-  const articles = getPublishedArticles()
-    .filter((a) => matches(query, a.title, a.excerpt, a.category))
-    .map((a) => ({
-      title: a.title,
-      href: `/intelligence/${a.slug}`,
-      type: a.category,
-    }));
-
-  const capabilityHits = capabilities
-    .filter((c) => matches(query, c.title, c.summary))
-    .map((c) => ({
-      title: c.title,
-      href: `/capabilities/${c.slug}`,
-      type: "Capability",
-    }));
-
-  const researchHits = researchAreas
-    .filter((r) => matches(query, r.title, r.summary))
-    .map((r) => ({
-      title: r.title,
-      href: `/research/${r.slug}`,
-      type: "Research",
-    }));
+  const query = q.trim().toLowerCase();
+  const documents = buildSearchDocuments();
 
   const results = query
-    ? [...capabilityHits, ...researchHits, ...articles]
+    ? documents.filter((doc) =>
+        [doc.title, doc.description, doc.type].some((field) =>
+          field.toLowerCase().includes(query),
+        ),
+      )
     : [];
 
   return (
     <>
       <PageHero
         label="Search"
-        title={query ? `Results for “${query}”` : "Search Mathnetica."}
+        title={query ? `Results for “${q.trim()}”` : "Search Mathnetica."}
         description="Use Cmd/Ctrl + K anywhere for the quick search dialog."
       />
       <Container className="py-12">
-        <form className="mb-10">
+        <form className="mb-10" role="search">
           <label htmlFor="q" className="text-label mb-2 block">
             Query
           </label>
           <input
             id="q"
             name="q"
-            defaultValue={query}
-            className="h-12 w-full max-w-xl border border-border bg-surface px-4 text-sm outline-none focus:border-foreground"
-            placeholder="Capabilities, research, articles…"
+            defaultValue={q}
+            className="h-12 w-full max-w-xl border border-border bg-surface px-4 text-sm outline-none focus:border-foreground focus-visible:ring-2 focus-visible:ring-ring"
+            placeholder="quantum, cryptography, QBridge, defence…"
+            autoComplete="off"
           />
         </form>
         {!query ? (
-          <p className="text-sm text-muted">Enter a query to search.</p>
+          <p className="text-sm text-muted">
+            Enter a query to search capabilities, research and intelligence.
+          </p>
         ) : results.length === 0 ? (
-          <p className="text-sm text-muted">No results found.</p>
+          <div className="space-y-3 text-sm text-muted">
+            <p>No results for “{q.trim()}”.</p>
+            <p>
+              Try{" "}
+              <Link href="/search?q=quantum" className="underline underline-offset-4">
+                quantum
+              </Link>
+              ,{" "}
+              <Link
+                href="/search?q=cryptography"
+                className="underline underline-offset-4"
+              >
+                cryptography
+              </Link>
+              ,{" "}
+              <Link href="/search?q=QBridge" className="underline underline-offset-4">
+                QBridge
+              </Link>{" "}
+              or{" "}
+              <Link href="/search?q=defence" className="underline underline-offset-4">
+                defence
+              </Link>
+              .
+            </p>
+          </div>
         ) : (
           <ul className="divide-y divide-border border-y border-border">
             {results.map((result) => (
-              <li key={result.href} className="py-4">
+              <li key={result.id} className="py-4">
                 <p className="text-label mb-1">{result.type}</p>
-                <Link href={result.href} className="font-display hover:text-primary">
+                <Link
+                  href={result.href}
+                  className="font-display hover:text-primary"
+                >
                   {result.title}
                 </Link>
+                <p className="mt-1 max-w-2xl text-sm text-muted">
+                  {result.description}
+                </p>
               </li>
             ))}
           </ul>

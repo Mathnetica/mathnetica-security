@@ -1,9 +1,9 @@
 export const siteConfig = {
   name: "Mathnetica",
   descriptor: "SECURITY · INTELLIGENCE · RESEARCH",
-  title: "Mathnetica — Cybersecurity, Intelligence & Advanced Security Engineering",
+  title: "Mathnetica — Cybersecurity & Quantum Security Research",
   description:
-    "Mathnetica is an independent European research and engineering initiative focused on cybersecurity, cryptography and quantum-era security — open to government, defence, research and strategic technology partnerships.",
+    "Amsterdam-based European cybersecurity research and engineering initiative focused on post-quantum cryptography, critical infrastructure and emerging security technologies.",
   url: "https://www.mathnetica.com",
   locale: "en_US",
   location: "Amsterdam, Netherlands",

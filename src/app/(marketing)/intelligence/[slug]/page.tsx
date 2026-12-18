@@ -6,15 +6,15 @@ import { ShareLinks } from "@/components/editorial/share-links";
 import { Container } from "@/components/ui/container";
 import {
   getArticleBySlug,
-  getPublishedArticles,
   getRelatedArticles,
+  getRoutableArticles,
 } from "@/lib/content/articles";
 import { articleJsonLd, breadcrumbJsonLd } from "@/lib/seo/json-ld";
 import { createMetadata } from "@/lib/seo/metadata";
 import { formatDate } from "@/lib/utils";
 
 export function generateStaticParams() {
-  return getPublishedArticles().map((a) => ({ slug: a.slug }));
+  return getRoutableArticles().map((a) => ({ slug: a.slug }));
 }
 
 export async function generateMetadata({

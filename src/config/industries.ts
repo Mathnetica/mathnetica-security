@@ -13,9 +13,9 @@ export const industries: Industry[] = [
     slug: "government-public-sector",
     title: "Government & Public Sector",
     summary:
-      "Open to public-sector procurement and security engineering for digital government.",
+      "Open to public-sector collaboration and security engineering for digital government.",
     description:
-      "Public-sector technology must balance openness, citizen trust and sovereign control. Mathnetica welcomes government contracts and procurement opportunities focused on durable, auditable and policy-aware security architectures — with cryptography and quantum-era readiness as strategic foundations.",
+      "Public-sector technology must balance openness, citizen trust and sovereign control. Mathnetica welcomes discussions on government programmes and procurement opportunities focused on durable, auditable and policy-aware security architectures — with cryptography and quantum-era readiness as strategic foundations.",
   },
   {
     slug: "defence-aerospace",
@@ -23,7 +23,7 @@ export const industries: Industry[] = [
     summary:
       "Open to defence collaboration on high-assurance cybersecurity and contested environments.",
     description:
-      "Defence and aerospace systems demand rigorous security thinking across software, communications and autonomous platforms. Mathnetica is open to defence contracts and programmes with European defence organisations and NATO-related bodies, contributing research-led engineering in high-assurance architectures, cryptography and quantum-era security.",
+      "Defence and aerospace systems demand rigorous security thinking across software, communications and autonomous platforms. Mathnetica welcomes discussions with European defence organisations and NATO-related bodies on research-led engineering in high-assurance architectures, cryptography and quantum-era security.",
   },
   {
     slug: "artificial-intelligence",

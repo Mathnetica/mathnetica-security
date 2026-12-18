@@ -1,65 +1,48 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useId, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import * as Dialog from "@radix-ui/react-dialog";
 import MiniSearch from "minisearch";
 import { Search } from "lucide-react";
 import { cn } from "@/lib/utils";
+import {
+  dedupeSearchDocuments,
+  type SearchDocument,
+} from "@/lib/search/types";
 
-type SearchDoc = {
-  id: string;
-  title: string;
-  description: string;
-  href: string;
-  type: string;
-};
-
-const staticDocs: SearchDoc[] = [
+/** Lightweight bootstrap until /api/search responds — pages only, no capability dupes */
+const bootstrapDocs: SearchDocument[] = [
   {
-    id: "capabilities",
+    id: "page-capabilities",
     title: "Capabilities",
     description: "Security engineering across critical systems",
     href: "/capabilities",
     type: "Page",
   },
   {
-    id: "industries",
-    title: "Industries",
-    description: "Sectors Mathnetica supports",
-    href: "/industries",
-    type: "Page",
-  },
-  {
-    id: "research",
+    id: "page-research",
     title: "Research",
     description: "Research directions and publications",
     href: "/research",
     type: "Page",
   },
   {
-    id: "intelligence",
-    title: "Intelligence",
-    description: "Signals from a changing world",
-    href: "/intelligence",
-    type: "Page",
-  },
-  {
-    id: "labs",
+    id: "page-labs",
     title: "Mathnetica Labs",
     description: "Experimental engineering and open source",
     href: "/labs",
     type: "Page",
   },
   {
-    id: "about",
-    title: "About Mathnetica",
-    description: "Mission and engineering philosophy",
-    href: "/about",
+    id: "page-intelligence",
+    title: "Intelligence",
+    description: "Signals from a changing world",
+    href: "/intelligence",
     type: "Page",
   },
   {
-    id: "partnerships",
+    id: "page-partnerships",
     title: "Strategic Partnerships",
     description:
       "Government, defence, research, infrastructure and industrial collaboration",
@@ -67,33 +50,11 @@ const staticDocs: SearchDoc[] = [
     type: "Page",
   },
   {
-    id: "contact",
+    id: "page-contact",
     title: "Contact",
-    description:
-      "Government, defence, research and partnership enquiries",
+    description: "Government, defence, research and partnership enquiries",
     href: "/contact",
     type: "Page",
-  },
-  {
-    id: "critical-infrastructure",
-    title: "Critical Infrastructure Security",
-    description: "Protecting systems that cannot afford downtime",
-    href: "/capabilities/critical-infrastructure-security",
-    type: "Capability",
-  },
-  {
-    id: "ai-security",
-    title: "AI Security",
-    description: "Securing models, pipelines and intelligent systems",
-    href: "/capabilities/ai-security",
-    type: "Capability",
-  },
-  {
-    id: "post-quantum",
-    title: "Post-Quantum Security",
-    description: "Preparing systems for quantum-capable adversaries",
-    href: "/capabilities/post-quantum-security",
-    type: "Capability",
   },
 ];
 
@@ -105,27 +66,39 @@ export function SearchDialog({
   onOpenChange: (open: boolean) => void;
 }) {
   const router = useRouter();
+  const listId = useId();
   const [query, setQuery] = useState("");
   const [active, setActive] = useState(0);
-  const [docs, setDocs] = useState<SearchDoc[]>(staticDocs);
+  const [docs, setDocs] = useState<SearchDocument[]>(bootstrapDocs);
 
   useEffect(() => {
     if (!open) return;
+    let cancelled = false;
     fetch("/api/search")
       .then((r) => r.json())
-      .then((data: { documents?: SearchDoc[] }) => {
-        if (data.documents?.length) {
-          setDocs([...staticDocs, ...data.documents]);
-        }
+      .then((data: { documents?: SearchDocument[] }) => {
+        if (cancelled || !data.documents?.length) return;
+        setDocs(dedupeSearchDocuments(data.documents));
       })
       .catch(() => undefined);
+    return () => {
+      cancelled = true;
+    };
+  }, [open]);
+
+  useEffect(() => {
+    if (!open) {
+      setQuery("");
+      setActive(0);
+    }
   }, [open]);
 
   const miniSearch = useMemo(() => {
-    const ms = new MiniSearch<SearchDoc>({
+    const ms = new MiniSearch<SearchDocument>({
       fields: ["title", "description", "type"],
-      storeFields: ["title", "description", "href", "type"],
+      storeFields: ["title", "description", "href", "type", "id"],
       searchOptions: { boost: { title: 2 }, fuzzy: 0.2 },
+      idField: "id",
     });
     ms.addAll(docs);
     return ms;
@@ -133,7 +106,19 @@ export function SearchDialog({
 
   const results = useMemo(() => {
     if (!query.trim()) return docs.slice(0, 8);
-    return miniSearch.search(query).slice(0, 10) as unknown as SearchDoc[];
+    const hits = miniSearch.search(query).slice(0, 10);
+    return hits.map((hit) => {
+      const stored = docs.find((d) => d.id === hit.id);
+      return (
+        stored ?? {
+          id: String(hit.id),
+          title: String(hit.title ?? ""),
+          description: String(hit.description ?? ""),
+          href: String(hit.href ?? "/"),
+          type: String(hit.type ?? ""),
+        }
+      );
+    });
   }, [docs, miniSearch, query]);
 
   const activeIndex = Math.min(active, Math.max(results.length - 1, 0));
@@ -147,11 +132,25 @@ export function SearchDialog({
   return (
     <Dialog.Root open={open} onOpenChange={onOpenChange}>
       <Dialog.Portal>
-        <Dialog.Overlay className="fixed inset-0 z-[60] bg-hero-graphite/40 backdrop-blur-[2px]" />
-        <Dialog.Content className="fixed top-[12vh] left-1/2 z-[70] w-[min(40rem,92vw)] -translate-x-1/2 border border-border bg-surface shadow-lg focus:outline-none">
+        <Dialog.Overlay className="fixed inset-0 z-[60] bg-hero-graphite/40" />
+        <Dialog.Content
+          className="fixed top-[12vh] left-1/2 z-[70] w-[min(40rem,92vw)] -translate-x-1/2 border border-border bg-surface shadow-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+          aria-describedby={undefined}
+          onCloseAutoFocus={(event) => {
+            event.preventDefault();
+            const trigger = document.querySelector<HTMLElement>(
+              '[aria-label="Search"]',
+            );
+            trigger?.focus();
+          }}
+        >
           <Dialog.Title className="sr-only">Search Mathnetica</Dialog.Title>
+          <Dialog.Description className="sr-only">
+            Search capabilities, research, labs and intelligence. Use arrow keys
+            to move between results and Enter to open.
+          </Dialog.Description>
           <div className="flex items-center gap-3 border-b border-border px-4">
-            <Search className="h-4 w-4 text-muted" />
+            <Search className="h-4 w-4 shrink-0 text-muted" aria-hidden />
             <input
               autoFocus
               value={query}
@@ -173,32 +172,48 @@ export function SearchDialog({
                   go(results[activeIndex].href);
                 }
               }}
-
               placeholder="Search capabilities, research, intelligence…"
               className="h-14 w-full bg-transparent text-sm outline-none placeholder:text-muted"
               aria-label="Search"
+              aria-controls={listId}
+              aria-autocomplete="list"
+              role="combobox"
+              aria-expanded={true}
+              aria-activedescendant={
+                results[activeIndex]
+                  ? `${listId}-option-${activeIndex}`
+                  : undefined
+              }
             />
-            <kbd className="hidden rounded border border-border px-1.5 py-0.5 font-mono text-[10px] text-muted sm:inline">
+            <kbd className="hidden border border-border px-1.5 py-0.5 font-mono text-[10px] text-muted sm:inline">
               ESC
             </kbd>
           </div>
-          <ul className="max-h-[50vh] overflow-y-auto py-2" role="listbox">
+          <ul
+            id={listId}
+            className="max-h-[50vh] overflow-y-auto py-2"
+            role="listbox"
+            aria-label="Search results"
+          >
             {results.length === 0 ? (
               <li className="px-4 py-8 text-center text-sm text-muted">
-                No results for “{query}”
+                No results for “{query}”. Try quantum, cryptography, QBridge or
+                defence.
               </li>
             ) : (
               results.map((result, index) => (
-                <li key={result.id ?? result.href}>
+                <li key={result.id}>
                   <button
                     type="button"
+                    id={`${listId}-option-${index}`}
                     role="option"
                     aria-selected={index === activeIndex}
                     className={cn(
-                      "flex w-full flex-col gap-0.5 px-4 py-3 text-left",
-                      index === activeIndex ? "bg-muted-green/25" : "hover:bg-muted-green/15",
+                      "flex min-h-11 w-full flex-col gap-0.5 px-4 py-3 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring",
+                      index === activeIndex
+                        ? "bg-muted-green/25"
+                        : "hover:bg-muted-green/15",
                     )}
-
                     onMouseEnter={() => setActive(index)}
                     onClick={() => go(result.href)}
                   >
@@ -214,10 +229,12 @@ export function SearchDialog({
           <div className="border-t border-border px-4 py-2 text-right">
             <button
               type="button"
-              className="text-xs text-muted hover:text-foreground"
+              className="min-h-9 text-xs text-muted hover:text-foreground"
               onClick={() => {
                 onOpenChange(false);
-                router.push(`/search${query ? `?q=${encodeURIComponent(query)}` : ""}`);
+                router.push(
+                  `/search${query ? `?q=${encodeURIComponent(query)}` : ""}`,
+                );
               }}
             >
               Open full search results

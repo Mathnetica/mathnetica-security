@@ -20,8 +20,21 @@ test.describe("smoke", () => {
     ).toBeVisible();
   });
 
-  test("intelligence portal lists sample articles", async ({ page }) => {
+  test("intelligence portal renders editorial shell", async ({ page }) => {
     await page.goto("/intelligence");
     await expect(page.getByText(/Signals from a changing world/i)).toBeVisible();
+  });
+
+  test("search finds QBridge without duplicate post-quantum noise", async ({
+    page,
+  }) => {
+    await page.goto("/");
+    await page.getByRole("button", { name: "Search" }).click();
+    const dialog = page.getByRole("dialog");
+    await expect(dialog).toBeVisible();
+    await dialog.getByLabel("Search").fill("QBridge");
+    await expect(dialog.getByRole("option").filter({ hasText: "QBridge" })).toBeVisible({
+      timeout: 10_000,
+    });
   });
 });

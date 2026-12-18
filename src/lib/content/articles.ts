@@ -38,18 +38,32 @@ function readArticlesFromDisk(): Article[] {
   );
 }
 
+/** All on-disk articles, optionally including drafts. */
 export function getAllArticles(options?: { includeDrafts?: boolean }) {
   const articles = readArticlesFromDisk();
   if (options?.includeDrafts) return articles;
   return articles.filter((a) => !a.draft);
 }
 
+/**
+ * Public catalogue content — excludes drafts and samples.
+ * Use for homepage, listings, search, RSS and related articles.
+ */
 export function getPublishedArticles() {
-  return getAllArticles({ includeDrafts: false });
+  return getAllArticles({ includeDrafts: false }).filter((a) => !a.sample);
 }
 
+/**
+ * Resolve by slug for page routes. Includes sample articles (noindex)
+ * so legacy/demo URLs remain reachable during migration.
+ */
 export function getArticleBySlug(slug: string) {
-  return getPublishedArticles().find((a) => a.slug === slug);
+  return getAllArticles({ includeDrafts: false }).find((a) => a.slug === slug);
+}
+
+/** Slugs that should be statically generated (published + sample, not drafts). */
+export function getRoutableArticles() {
+  return getAllArticles({ includeDrafts: false });
 }
 
 export function getFeaturedArticle() {

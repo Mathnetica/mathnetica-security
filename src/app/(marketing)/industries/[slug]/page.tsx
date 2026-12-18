@@ -64,6 +64,7 @@ export default async function IndustryDetailPage({
             src="/images/editorial/stealth-drone-mountains.png"
             alt="Stealth drone over misty mountains with technical schematic overlays"
             className="aspect-[2.2/1] border-0"
+            sizes="(max-width: 1024px) 100vw, (max-width: 1440px) 70vw, 960px"
           />
         </figure>
       ) : null}

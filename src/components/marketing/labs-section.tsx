@@ -9,7 +9,7 @@ export function LabsSection() {
       <div className="container-site py-12 lg:py-14">
         <div className="mb-10 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
           <div>
-            <SectionIndex index="05" label="Labs" className="mb-4" />
+            <SectionIndex index="06" label="Labs" className="mb-4" />
             <h2 className="text-display max-w-[14ch] text-[clamp(1.85rem,3.2vw,2.75rem)]">
               From research to engineering.
             </h2>

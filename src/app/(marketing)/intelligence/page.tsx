@@ -71,9 +71,26 @@ export default function IntelligencePage() {
               <ArticleCard key={article.slug} article={article} />
             ))}
             {rest.length === 0 && !featured ? (
-              <p className="py-8 text-sm text-muted">
-                Intelligence publications are forthcoming.
-              </p>
+              <div className="space-y-3 py-8 text-sm text-muted">
+                <p>Intelligence publications are forthcoming.</p>
+                <p>
+                  Until original research notes are published, explore{" "}
+                  <Link
+                    href="/research"
+                    className="underline underline-offset-4 hover:text-foreground"
+                  >
+                    research directions
+                  </Link>{" "}
+                  and{" "}
+                  <Link
+                    href="/labs"
+                    className="underline underline-offset-4 hover:text-foreground"
+                  >
+                    Mathnetica Labs
+                  </Link>
+                  .
+                </p>
+              </div>
             ) : null}
           </div>
           <aside className="lg:col-span-4">

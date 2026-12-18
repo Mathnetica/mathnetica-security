@@ -9,6 +9,8 @@ import { getPublishedArticles } from "@/lib/content/articles";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const base = siteConfig.url;
+
+  // Static routes — omit lastModified rather than inventing deployment timestamps
   const staticRoutes = [
     "",
     "/capabilities",
@@ -17,50 +19,40 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/research/publications",
     "/research/areas",
     "/intelligence",
-    "/intelligence/news",
     "/intelligence/analysis",
-    "/intelligence/reports",
     "/labs",
     "/open-source",
     "/about",
     "/partnerships",
     "/contact",
-    "/search",
+    "/security",
     "/privacy",
     "/cookies",
     "/terms",
   ].map((path) => ({
     url: `${base}${path}`,
-    lastModified: new Date(),
   }));
 
   const dynamic = [
     ...capabilities.map((c) => ({
       url: `${base}/capabilities/${c.slug}`,
-      lastModified: new Date(),
     })),
     ...industries.map((i) => ({
       url: `${base}/industries/${i.slug}`,
-      lastModified: new Date(),
     })),
     ...researchAreas.map((r) => ({
       url: `${base}/research/${r.slug}`,
-      lastModified: new Date(),
     })),
     ...labProjects.map((p) => ({
       url: `${base}/labs/${p.slug}`,
-      lastModified: new Date(),
     })),
     ...topics.map((t) => ({
       url: `${base}/intelligence/topics/${t.slug}`,
-      lastModified: new Date(),
     })),
-    ...getPublishedArticles()
-      .filter((a) => !a.sample)
-      .map((a) => ({
-        url: `${base}/intelligence/${a.slug}`,
-        lastModified: new Date(a.updatedAt ?? a.publishedAt),
-      })),
+    ...getPublishedArticles().map((a) => ({
+      url: `${base}/intelligence/${a.slug}`,
+      lastModified: new Date(a.updatedAt ?? a.publishedAt),
+    })),
   ];
 
   return [...staticRoutes, ...dynamic];

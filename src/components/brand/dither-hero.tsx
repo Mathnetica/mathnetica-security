@@ -6,6 +6,8 @@ type BrandImageProps = {
   alt: string;
   className?: string;
   priority?: boolean;
+  /** Override next/image sizes — use a column-aware value inside grids */
+  sizes?: string;
 };
 
 /** Panoramic brand artwork — mint technical imagery */
@@ -14,6 +16,7 @@ export function BrandImage({
   alt,
   className,
   priority = false,
+  sizes = "(max-width: 1024px) 100vw, (max-width: 1440px) 70vw, 960px",
 }: BrandImageProps) {
   return (
     <div
@@ -27,7 +30,7 @@ export function BrandImage({
         alt={alt}
         fill
         priority={priority}
-        sizes="(max-width: 1440px) 100vw, 1440px"
+        sizes={sizes}
         className="object-cover object-center"
       />
     </div>
@@ -47,6 +50,7 @@ export function DitherHero({
       src="/images/hero/terrain-intelligence-map.png"
       alt={label}
       className={className}
+      sizes="(max-width: 1440px) 100vw, 1440px"
     />
   );
 }

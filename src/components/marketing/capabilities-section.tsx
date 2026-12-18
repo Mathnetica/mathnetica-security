@@ -14,7 +14,7 @@ export function CapabilitiesSection() {
       <div className="container-site py-12 lg:py-14">
         <div className="grid gap-8 lg:grid-cols-12 lg:items-end">
           <div className="lg:col-span-7">
-            <SectionIndex index="02" label="Capabilities" className="mb-4" />
+            <SectionIndex index="03" label="Capabilities" className="mb-4" />
             <h2 className="text-display max-w-[16ch] text-[clamp(1.85rem,3.2vw,2.75rem)]">
               Foundations before features.
             </h2>

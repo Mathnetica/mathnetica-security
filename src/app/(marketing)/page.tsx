@@ -1,6 +1,7 @@
 import { Hero } from "@/components/marketing/hero";
 import { FocusStrip } from "@/components/marketing/focus-strip";
 import { Mission } from "@/components/marketing/mission";
+import { Ambition } from "@/components/marketing/ambition";
 import { CapabilitiesSection } from "@/components/marketing/capabilities-section";
 import { ResearchSection } from "@/components/marketing/research-section";
 import { IntelligenceSection } from "@/components/marketing/intelligence-section";
@@ -16,6 +17,7 @@ export default function HomePage() {
       <Hero />
       <FocusStrip />
       <Mission />
+      <Ambition />
       <CapabilitiesSection />
       <ResearchSection />
       <IntelligenceSection articles={articles} />

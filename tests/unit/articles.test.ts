@@ -12,14 +12,23 @@ describe("article repository", () => {
     expect(published.find((a) => a.slug === "draft-internal-notes")).toBeUndefined();
   });
 
+  it("excludes sample articles from published listings", () => {
+    const published = getPublishedArticles();
+    expect(published.every((a) => !a.sample)).toBe(true);
+    expect(
+      published.find((a) => a.slug === "sample-resilience-engineering"),
+    ).toBeUndefined();
+  });
+
   it("includes drafts when requested", () => {
     const all = getAllArticles({ includeDrafts: true });
     expect(all.some((a) => a.slug === "draft-internal-notes")).toBe(true);
   });
 
-  it("loads sample published articles by slug", () => {
+  it("resolves sample articles by slug for direct routes", () => {
     const article = getArticleBySlug("sample-resilience-engineering");
     expect(article?.title).toContain("Resilience");
+    expect(article?.sample).toBe(true);
     expect(article?.readingMinutes).toBeGreaterThan(0);
   });
 });

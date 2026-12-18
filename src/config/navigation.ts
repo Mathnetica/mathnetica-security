@@ -52,6 +52,12 @@ export const primaryNav: NavSection[] = [
         description: "Security for autonomous and cyber-physical systems.",
       },
     ],
+    featured: {
+      title: "Post-Quantum Security",
+      href: "/capabilities/post-quantum-security",
+      description:
+        "Cryptographic agility and quantum-era readiness for long-lived systems.",
+    },
   },
   {
     title: "Industries",
@@ -82,6 +88,12 @@ export const primaryNav: NavSection[] = [
         href: "/industries/digital-infrastructure",
       },
     ],
+    featured: {
+      title: "Defence & Aerospace",
+      href: "/industries/defence-aerospace",
+      description:
+        "Security engineering for defence, aerospace and mission-critical platforms.",
+    },
   },
   {
     title: "Research",
@@ -93,6 +105,12 @@ export const primaryNav: NavSection[] = [
       { title: "Mathnetica Labs", href: "/labs" },
       { title: "Open Source", href: "/open-source" },
     ],
+    featured: {
+      title: "QBridge",
+      href: "/labs/qbridge",
+      description:
+        "Experimental open-source orchestration for hybrid quantum workloads.",
+    },
   },
   {
     title: "Intelligence",
@@ -108,6 +126,12 @@ export const primaryNav: NavSection[] = [
       { title: "Security Reports", href: "/intelligence/reports" },
       { title: "All Topics", href: "/intelligence" },
     ],
+    featured: {
+      title: "Technical Analysis",
+      href: "/intelligence/analysis",
+      description:
+        "Deep-dive notes on cryptography, infrastructure and emerging threats.",
+    },
   },
   {
     title: "About",
@@ -123,8 +147,15 @@ export const primaryNav: NavSection[] = [
           "Government, defence, research, infrastructure and industrial collaboration.",
       },
       { title: "Engineering Philosophy", href: "/about#philosophy" },
+      { title: "Security & Trust", href: "/security" },
       { title: "Contact", href: "/contact" },
     ],
+    featured: {
+      title: "Strategic Partnerships",
+      href: "/partnerships",
+      description:
+        "Open to government, defence, research and industrial collaboration.",
+    },
   },
 ];
 
@@ -136,11 +167,31 @@ export const focusAreas = [
   "Advanced Computing",
 ] as const;
 
-
+/** Slimmer footer columns — overview + essentials, not full mega-menu mirrors */
 export const footerNav = {
-  capabilities: primaryNav[0].items.slice(0, 6),
-  industries: primaryNav[1].items,
-  research: primaryNav[2].items,
-  intelligence: primaryNav[3].items,
-  about: primaryNav[4].items,
+  explore: [
+    { title: "Capabilities", href: "/capabilities" },
+    { title: "Industries", href: "/industries" },
+    { title: "Research", href: "/research" },
+    { title: "Intelligence", href: "/intelligence" },
+    { title: "Mathnetica Labs", href: "/labs" },
+  ],
+  company: [
+    { title: "About", href: "/about" },
+    { title: "Partnerships", href: "/partnerships" },
+    { title: "Security & Trust", href: "/security" },
+    { title: "Contact", href: "/contact" },
+  ],
+  focus: [
+    {
+      title: "Post-Quantum Security",
+      href: "/capabilities/post-quantum-security",
+    },
+    {
+      title: "Critical Infrastructure",
+      href: "/capabilities/critical-infrastructure-security",
+    },
+    { title: "QBridge", href: "/labs/qbridge" },
+    { title: "Open Source", href: "/open-source" },
+  ],
 } as const;

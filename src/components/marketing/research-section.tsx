@@ -10,7 +10,7 @@ export function ResearchSection() {
       <div className="container-site py-12 lg:py-14">
         <div className="grid gap-6 lg:grid-cols-12 lg:items-end">
           <div className="lg:col-span-6">
-            <SectionIndex index="03" label="Research" className="mb-4" />
+            <SectionIndex index="04" label="Research" className="mb-4" />
             <h2 className="text-display max-w-[14ch] text-[clamp(1.85rem,3.2vw,2.75rem)]">
               Understanding what comes next.
             </h2>
@@ -36,6 +36,7 @@ export function ResearchSection() {
             src="/images/editorial/mint-satellite-dish.png"
             alt="Mint satellite dish blueprint with technical targeting overlays"
             className="aspect-[16/10] border-0"
+            sizes="(max-width: 1024px) 100vw, (max-width: 1440px) 58vw, 840px"
           />
           <div className="flex flex-col gap-4 px-5 py-6 sm:flex-row sm:items-end sm:justify-between sm:px-7 lg:px-8">
             <div>

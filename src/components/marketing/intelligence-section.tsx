@@ -13,7 +13,7 @@ export function IntelligenceSection({ articles }: { articles: Article[] }) {
       <div className="container-site py-12 lg:py-14">
         <div className="mb-10 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
           <div>
-            <SectionIndex index="04" label="Intelligence" className="mb-4" />
+            <SectionIndex index="05" label="Intelligence" className="mb-4" />
             <h2 className="text-display max-w-[14ch] text-[clamp(1.85rem,3.2vw,2.75rem)]">
               Signals from a changing world.
             </h2>
@@ -63,13 +63,30 @@ export function IntelligenceSection({ articles }: { articles: Article[] }) {
             </ul>
           </div>
         ) : (
-          <p className="text-body">
-            Visit the{" "}
-            <Link href="/intelligence" className="underline underline-offset-4">
-              Intelligence portal
-            </Link>{" "}
-            for the latest writing.
-          </p>
+          <div className="max-w-xl space-y-3 text-body">
+            <p>
+              Original Intelligence notes are forthcoming. Sample placeholders
+              are kept off public listings until replaced with published work.
+            </p>
+            <p>
+              Meanwhile explore{" "}
+              <Link href="/research" className="underline underline-offset-4">
+                research
+              </Link>{" "}
+              and{" "}
+              <Link href="/labs" className="underline underline-offset-4">
+                Labs
+              </Link>
+              , or open the{" "}
+              <Link
+                href="/intelligence"
+                className="underline underline-offset-4"
+              >
+                Intelligence portal
+              </Link>
+              .
+            </p>
+          </div>
         )}
       </div>
     </section>

@@ -47,6 +47,7 @@ export function Hero() {
           alt="Mint terrain intelligence map with technical targeting overlays"
           priority
           className="aspect-[2.4/1] rounded-none border-0"
+          sizes="(max-width: 1440px) 100vw, 1440px"
         />
       </div>
     </section>

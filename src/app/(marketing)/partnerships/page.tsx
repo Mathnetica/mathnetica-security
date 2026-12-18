@@ -9,7 +9,7 @@ import { createMetadata } from "@/lib/seo/metadata";
 export const metadata = createMetadata({
   title: "Strategic Partnerships",
   description:
-    "Mathnetica is open to government and defence contracts, public-sector procurement, European research programmes and strategic technology partnerships.",
+    "Mathnetica welcomes discussions with government, defence, research and industrial partners on cybersecurity, cryptography and quantum-era security.",
   path: "/partnerships",
 });
 
@@ -36,11 +36,12 @@ export default function PartnershipsPage() {
               technology companies.
             </p>
             <p>
-              We are open to government and defence contracts, public-sector
-              procurement opportunities, international research programmes and
-              strategic technology partnerships — grounded in quantum-era
-              cybersecurity, cryptography and European technological
-              sovereignty.
+              We welcome discussions on government and defence programmes,
+              public-sector procurement opportunities, international research
+              consortia and strategic technology partnerships — grounded in
+              quantum-era cybersecurity, cryptography and European technological
+              sovereignty. Formal procurement readiness and certifications are
+              established per engagement rather than assumed in advance.
             </p>
           </div>
         </section>
@@ -84,9 +85,9 @@ export default function PartnershipsPage() {
               Begin a conversation.
             </h2>
             <p className="mt-4 max-w-xl text-body">
-              For procurement discussions, research consortia, defence-related
-              programmes or industrial collaboration, contact Mathnetica in
-              Amsterdam.
+              For partnership or procurement discussions, research consortia,
+              defence-related programmes or industrial collaboration, contact
+              Mathnetica in Amsterdam.
             </p>
           </div>
           <div className="lg:col-span-4 lg:col-start-9">

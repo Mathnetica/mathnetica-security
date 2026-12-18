@@ -18,12 +18,21 @@ export function SiteHeader() {
   const [mobileExpanded, setMobileExpanded] = useState<string | null>(null);
   const navId = useId();
   const headerRef = useRef<HTMLElement>(null);
+  const triggerRefs = useRef<Record<string, HTMLButtonElement | null>>({});
+
+  function closeMenus(restoreFocusTo?: string) {
+    setOpenSection(null);
+    setMobileOpen(false);
+    if (restoreFocusTo) {
+      queueMicrotask(() => triggerRefs.current[restoreFocusTo]?.focus());
+    }
+  }
 
   useEffect(() => {
     function onKeyDown(event: KeyboardEvent) {
       if (event.key === "Escape") {
-        setOpenSection(null);
-        setMobileOpen(false);
+        const current = openSection;
+        closeMenus(current ?? undefined);
       }
       if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k") {
         event.preventDefault();
@@ -32,7 +41,7 @@ export function SiteHeader() {
     }
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
-  }, []);
+  }, [openSection]);
 
   useEffect(() => {
     document.body.style.overflow = mobileOpen ? "hidden" : "";
@@ -63,6 +72,7 @@ export function SiteHeader() {
           >
             {primaryNav.map((section) => {
               const isOpen = openSection === section.title;
+              const panelId = `${navId}-${section.title.replace(/\s+/g, "-")}`;
               return (
                 <div
                   key={section.title}
@@ -71,13 +81,18 @@ export function SiteHeader() {
                 >
                   <button
                     type="button"
+                    ref={(el) => {
+                      triggerRefs.current[section.title] = el;
+                    }}
                     className={cn(
-                      "font-display flex items-center gap-1 px-3 py-2 text-[0.9375rem] font-medium tracking-[-0.01em] transition-colors",
-
-                      isOpen ? "text-primary" : "text-foreground hover:text-primary",
+                      "font-display flex min-h-11 items-center gap-1 px-3 py-2 text-[0.9375rem] font-medium tracking-[-0.01em] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+                      isOpen
+                        ? "text-primary"
+                        : "text-foreground hover:text-primary",
                     )}
                     aria-expanded={isOpen}
-                    aria-controls={`${navId}-${section.title}`}
+                    aria-haspopup="true"
+                    aria-controls={panelId}
                     onClick={() =>
                       setOpenSection(isOpen ? null : section.title)
                     }
@@ -85,6 +100,13 @@ export function SiteHeader() {
                       if (e.key === "ArrowDown") {
                         e.preventDefault();
                         setOpenSection(section.title);
+                        queueMicrotask(() => {
+                          document
+                            .querySelector<HTMLElement>(
+                              `#${CSS.escape(panelId)} a`,
+                            )
+                            ?.focus();
+                        });
                       }
                     }}
                   >
@@ -94,23 +116,24 @@ export function SiteHeader() {
                         "h-3.5 w-3.5 transition-transform",
                         isOpen && "rotate-180",
                       )}
+                      aria-hidden
                     />
                   </button>
                   {isOpen ? (
                     <div
-                      id={`${navId}-${section.title}`}
+                      id={panelId}
                       role="region"
                       aria-label={`${section.title} menu`}
-                      className="absolute top-full left-0 z-50 w-[min(36rem,70vw)] border border-border bg-surface shadow-sm"
+                      className="absolute top-full left-0 z-50 w-[min(40rem,78vw)] border border-border bg-surface shadow-sm"
                     >
-                      <div className="grid gap-0 p-5 sm:grid-cols-[1fr_auto]">
+                      <div className="grid gap-0 p-5 sm:grid-cols-[1.4fr_1fr]">
                         <ul className="space-y-0">
                           {section.items.map((item) => (
-                            <li key={item.href}>
+                            <li key={`${item.href}-${item.title}`}>
                               <Link
                                 href={item.href}
-                                className="group block border-b border-border/70 py-3 last:border-b-0"
-                                onClick={() => setOpenSection(null)}
+                                className="group block min-h-11 border-b border-border/70 py-3 last:border-b-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring"
+                                onClick={() => closeMenus()}
                               >
                                 <span className="font-display text-sm tracking-wide group-hover:text-primary">
                                   {item.title}
@@ -125,14 +148,43 @@ export function SiteHeader() {
                           ))}
                         </ul>
                         <div className="hidden border-l border-border pl-5 sm:block">
-                          <p className="text-label mb-3">Explore</p>
+                          <p className="text-label mb-3">Featured</p>
+                          {section.featured ? (
+                            <Link
+                              href={section.featured.href}
+                              className="group block focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                              onClick={() => closeMenus()}
+                            >
+                              <span className="font-display text-sm group-hover:text-primary">
+                                {section.featured.title}
+                              </span>
+                              {section.featured.description ? (
+                                <span className="mt-2 block text-xs leading-relaxed text-muted">
+                                  {section.featured.description}
+                                </span>
+                              ) : null}
+                              <span className="mt-3 inline-flex items-center gap-1 font-mono text-[0.65rem] tracking-[0.1em] text-muted uppercase group-hover:text-primary">
+                                Open
+                                <ArrowUpRight className="h-3 w-3" />
+                              </span>
+                            </Link>
+                          ) : (
+                            <Link
+                              href={section.href}
+                              className="font-display inline-flex items-center gap-1 text-sm hover:text-primary"
+                              onClick={() => closeMenus()}
+                            >
+                              All {section.title}
+                              <ArrowUpRight className="h-3.5 w-3.5" />
+                            </Link>
+                          )}
                           <Link
                             href={section.href}
-                            className="font-display inline-flex items-center gap-1 text-sm hover:text-primary"
-                            onClick={() => setOpenSection(null)}
+                            className="mt-6 inline-flex items-center gap-1 text-xs text-muted hover:text-foreground"
+                            onClick={() => closeMenus()}
                           >
-                            All {section.title}
-                            <ArrowUpRight className="h-3.5 w-3.5" />
+                            Overview
+                            <ArrowUpRight className="h-3 w-3" />
                           </Link>
                         </div>
                       </div>
@@ -153,7 +205,12 @@ export function SiteHeader() {
               <Search className="h-4 w-4" />
             </Button>
             <ThemeToggle />
-            <Button asChild variant="outline" size="sm" className="ml-1 hidden sm:inline-flex">
+            <Button
+              asChild
+              variant="outline"
+              size="sm"
+              className="ml-1 hidden sm:inline-flex"
+            >
               <Link href="/contact">Contact us</Link>
             </Button>
             <Button
@@ -164,12 +221,15 @@ export function SiteHeader() {
               aria-expanded={mobileOpen}
               onClick={() => setMobileOpen((v) => !v)}
             >
-              {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+              {mobileOpen ? (
+                <X className="h-5 w-5" />
+              ) : (
+                <Menu className="h-5 w-5" />
+              )}
             </Button>
           </div>
         </div>
       </header>
-
 
       {mobileOpen ? (
         <div className="fixed inset-0 z-40 bg-background pt-16 lg:hidden">
@@ -181,7 +241,7 @@ export function SiteHeader() {
                   <div key={section.title} className="border-b border-border">
                     <button
                       type="button"
-                      className="font-display flex w-full items-center justify-between py-4 text-left text-base"
+                      className="font-display flex min-h-11 w-full items-center justify-between py-4 text-left text-base"
                       aria-expanded={expanded}
                       onClick={() =>
                         setMobileExpanded(expanded ? null : section.title)
@@ -193,15 +253,27 @@ export function SiteHeader() {
                           "h-4 w-4 transition-transform",
                           expanded && "rotate-180",
                         )}
+                        aria-hidden
                       />
                     </button>
                     {expanded ? (
-                      <ul className="space-y-3 pb-4">
+                      <ul className="space-y-1 pb-4">
+                        {section.featured ? (
+                          <li>
+                            <Link
+                              href={section.featured.href}
+                              className="block min-h-11 py-2 text-sm text-foreground hover:text-primary"
+                              onClick={() => setMobileOpen(false)}
+                            >
+                              Featured · {section.featured.title}
+                            </Link>
+                          </li>
+                        ) : null}
                         {section.items.map((item) => (
-                          <li key={item.href}>
+                          <li key={`${item.href}-${item.title}`}>
                             <Link
                               href={item.href}
-                              className="text-sm text-muted hover:text-foreground"
+                              className="block min-h-11 py-2 text-sm text-muted hover:text-foreground"
                               onClick={() => setMobileOpen(false)}
                             >
                               {item.title}
