@@ -43,3 +43,4 @@ Copy `.env.example` to `.env.local`. Contact form delivery and analytics stay di
 Deploy as a standard Next.js application (Node or compatible hosting). Set `NEXT_PUBLIC_SITE_URL=https://www.mathnetica.com`. Preview deployments should set `NEXT_PUBLIC_NOINDEX=true`.
 
 Do not deploy over production without explicit approval.
+
