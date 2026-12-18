@@ -1,0 +1,68 @@
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { Breadcrumbs } from "@/components/editorial/breadcrumbs";
+import { Container } from "@/components/ui/container";
+import { getIndustry, industries } from "@/config/industries";
+import { createMetadata } from "@/lib/seo/metadata";
+
+export function generateStaticParams() {
+  return industries.map((i) => ({ slug: i.slug }));
+}
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}) {
+  const { slug } = await params;
+  const industry = getIndustry(slug);
+  if (!industry) return {};
+  return createMetadata({
+    title: industry.title,
+    description: industry.summary,
+    path: `/industries/${industry.slug}`,
+  });
+}
+
+export default async function IndustryDetailPage({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}) {
+  const { slug } = await params;
+  const industry = getIndustry(slug);
+  if (!industry) notFound();
+
+  return (
+    <Container className="py-12 md:py-16">
+      <Breadcrumbs
+        items={[
+          { label: "Home", href: "/" },
+          { label: "Industries", href: "/industries" },
+          { label: industry.title },
+        ]}
+      />
+      <h1 className="text-display max-w-4xl text-[clamp(2rem,4.5vw,3.5rem)]">
+        {industry.title}
+      </h1>
+      <p className="mt-6 max-w-2xl text-base leading-relaxed text-muted">
+        {industry.description}
+      </p>
+      <p className="mt-10 text-sm text-muted">
+        Explore{" "}
+        <Link href="/partnerships" className="underline underline-offset-4">
+          Strategic Partnerships
+        </Link>
+        , related{" "}
+        <Link href="/capabilities" className="underline underline-offset-4">
+          capabilities
+        </Link>{" "}
+        or{" "}
+        <Link href="/contact" className="underline underline-offset-4">
+          contact Mathnetica
+        </Link>
+        .
+      </p>
+    </Container>
+  );
+}

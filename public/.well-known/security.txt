@@ -1,0 +1,5 @@
+Contact: mailto:research@mathnetica.com
+Expires: 2027-12-18T00:00:00.000Z
+Preferred-Languages: en
+Canonical: https://www.mathnetica.com/.well-known/security.txt
+Policy: https://www.mathnetica.com/security
