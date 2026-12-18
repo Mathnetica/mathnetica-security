@@ -1,7 +1,9 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { BrandImage } from "@/components/brand/dither-hero";
 import { Breadcrumbs } from "@/components/editorial/breadcrumbs";
 import { Container } from "@/components/ui/container";
+import { FigureMeta } from "@/components/ui/figure-meta";
 import { getIndustry, industries } from "@/config/industries";
 import { createMetadata } from "@/lib/seo/metadata";
 
@@ -48,6 +50,24 @@ export default async function IndustryDetailPage({
       <p className="mt-6 max-w-2xl text-base leading-relaxed text-muted">
         {industry.description}
       </p>
+
+      {slug === "defence-aerospace" ? (
+        <figure className="mt-12 border border-border">
+          <div className="px-5 py-3 sm:px-6">
+            <FigureMeta
+              figure="DA-01"
+              title="Autonomous field systems"
+              meta="Defence & aerospace · Editorial"
+            />
+          </div>
+          <BrandImage
+            src="/images/editorial/stealth-drone-mountains.png"
+            alt="Stealth drone over misty mountains with technical schematic overlays"
+            className="aspect-[2.2/1] border-0"
+          />
+        </figure>
+      ) : null}
+
       <p className="mt-10 text-sm text-muted">
         Explore{" "}
         <Link href="/partnerships" className="underline underline-offset-4">

@@ -28,13 +28,13 @@ export function ResearchSection() {
           <div className="px-5 py-3 sm:px-7 lg:px-8">
             <FigureMeta
               figure="02"
-              title="Autonomous systems field study"
+              title="Sovereign sensing & communications study"
               meta="Research visual"
             />
           </div>
           <BrandImage
-            src="/images/editorial/stealth-drone-mountains.png"
-            alt="Autonomous systems research visual — stealth platform schematic"
+            src="/images/editorial/mint-satellite-dish.png"
+            alt="Mint satellite dish blueprint with technical targeting overlays"
             className="aspect-[16/10] border-0"
           />
           <div className="flex flex-col gap-4 px-5 py-6 sm:flex-row sm:items-end sm:justify-between sm:px-7 lg:px-8">

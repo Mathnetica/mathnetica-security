@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
-import { BrandImage } from "@/components/brand/dither-hero";
+import { MintSignalField } from "@/components/brand/mint-signal-field";
 import { Button } from "@/components/ui/button";
 import { FigureMeta } from "@/components/ui/figure-meta";
 
@@ -11,14 +11,13 @@ export function Closing() {
         <div className="container-site py-3">
           <FigureMeta
             figure="03"
-            title="Field systems over contested terrain"
-            meta="Editorial · Mathnetica"
+            title="Trust fabric — signal topology"
+            meta="Interactive · Mathnetica"
           />
         </div>
-        <BrandImage
-          src="/images/editorial/stealth-drone-mountains.png"
-          alt="Stealth drone over misty mountains with technical schematic overlays"
+        <MintSignalField
           className="aspect-[2.4/1]"
+          label="Animated mint technical network field representing cryptographic trust topology"
         />
       </div>
 

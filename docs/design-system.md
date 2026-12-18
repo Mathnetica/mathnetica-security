@@ -19,7 +19,9 @@ Headlines are sentence case. Uppercase is reserved for mono labels and CTAs.
 ## Imagery
 
 - Hero: `/public/images/hero/terrain-intelligence-map.png`
-- Research / closing: `/public/images/editorial/stealth-drone-mountains.png`
+- Research: `/public/images/editorial/mint-satellite-dish.png`
+- Closing: `MintSignalField` — mint network animation (Tokenex-inspired, brand palette)
+- Optional editorial still: `/public/images/editorial/stealth-drone-mountains.png`
 
 Images carry figure annotations (`Fig. 01 / …`) and sit inside the editorial grid — not as decorative banners.
 
