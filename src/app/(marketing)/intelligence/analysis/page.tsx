@@ -1,7 +1,7 @@
 import { ArticleCard } from "@/components/editorial/article-card";
 import { PageHero } from "@/components/editorial/page-hero";
 import { Container } from "@/components/ui/container";
-import { getArticlesByCategory, getPublishedArticles } from "@/lib/content/articles";
+import { getArticlesByCategory } from "@/lib/content/articles";
 import { createMetadata } from "@/lib/seo/metadata";
 
 export const metadata = createMetadata({
@@ -18,9 +18,6 @@ export default function AnalysisPage() {
       new Date(b.publishedAt).getTime() - new Date(a.publishedAt).getTime(),
   );
 
-  // Fallback list if categories empty but published samples exist
-  const list = articles.length > 0 ? articles : getPublishedArticles();
-
   return (
     <>
       <PageHero
@@ -29,9 +26,16 @@ export default function AnalysisPage() {
         description="Deep-dive notes on cryptography, infrastructure security and engineering practice."
       />
       <Container className="py-12">
-        {list.map((article) => (
-          <ArticleCard key={article.slug} article={article} />
-        ))}
+        {articles.length === 0 ? (
+          <p className="text-sm text-muted">
+            Technical analysis is forthcoming. See the Intelligence portal for
+            current publications.
+          </p>
+        ) : (
+          articles.map((article) => (
+            <ArticleCard key={article.slug} article={article} />
+          ))
+        )}
       </Container>
     </>
   );

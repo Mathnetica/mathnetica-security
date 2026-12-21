@@ -19,6 +19,10 @@ export type ArticleFrontmatter = {
   canonicalUrl?: string;
   seoTitle?: string;
   seoDescription?: string;
+  series?: string;
+  seriesTitle?: string;
+  seriesOrder?: number;
+  seriesPart?: string;
 };
 
 export type Article = ArticleFrontmatter & {

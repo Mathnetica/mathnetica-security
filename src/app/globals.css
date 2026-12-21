@@ -246,6 +246,7 @@
     color: var(--primary);
     text-decoration: underline;
     text-underline-offset: 4px;
+    overflow-wrap: anywhere;
   }
 
   .prose-article ul {
@@ -257,6 +258,51 @@
 
   .prose-article ul > li + li {
     margin-top: 0.5rem;
+  }
+
+  .prose-article ol {
+    margin-bottom: 1.25rem;
+    list-style: decimal;
+    padding-left: 1.25rem;
+    color: var(--muted);
+  }
+
+  .prose-article ol > li + li {
+    margin-top: 0.5rem;
+  }
+
+  .prose-article figure {
+    margin-block: 2.5rem;
+  }
+
+  .prose-article figure p {
+    margin-bottom: 0;
+    color: inherit;
+  }
+
+  .prose-article figure ol,
+  .prose-article figure ul {
+    margin-bottom: 0;
+    list-style: none;
+    padding-left: 0;
+    color: inherit;
+  }
+
+  .prose-article figure ol > li + li,
+  .prose-article figure ul > li + li {
+    margin-top: 0;
+  }
+
+  .prose-article figure .text-foreground {
+    color: var(--foreground);
+  }
+
+  .prose-article figure .text-muted {
+    color: var(--muted);
+  }
+
+  .prose-article figure .text-primary {
+    color: var(--primary);
   }
 
   .prose-article code {

@@ -2,12 +2,14 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Breadcrumbs } from "@/components/editorial/breadcrumbs";
 import { MdxContent } from "@/components/editorial/mdx";
+import { SeriesNav } from "@/components/editorial/series-nav";
 import { ShareLinks } from "@/components/editorial/share-links";
 import { Container } from "@/components/ui/container";
 import {
   getArticleBySlug,
   getRelatedArticles,
   getRoutableArticles,
+  getSeriesArticles,
 } from "@/lib/content/articles";
 import { articleJsonLd, breadcrumbJsonLd } from "@/lib/seo/json-ld";
 import { createMetadata } from "@/lib/seo/metadata";
@@ -43,6 +45,9 @@ export default async function ArticlePage({
   const article = getArticleBySlug(slug);
   if (!article) notFound();
   const related = getRelatedArticles(article.slug);
+  const seriesArticles = article.series
+    ? getSeriesArticles(article.series)
+    : [];
 
   return (
     <Container className="py-12 md:py-16">
@@ -67,7 +72,11 @@ export default async function ArticlePage({
         ]}
       />
       <header className="mx-auto max-w-[720px]">
-        <p className="text-label mb-4">{article.category}</p>
+        <p className="text-label mb-4">
+          {article.seriesTitle
+            ? `${article.seriesTitle} · ${article.seriesPart ?? article.category}`
+            : article.category}
+        </p>
         <h1 className="text-display text-[clamp(2rem,4vw,3.25rem)]">
           {article.title}
         </h1>
@@ -85,9 +94,11 @@ export default async function ArticlePage({
           <ShareLinks slug={article.slug} title={article.title} />
         </div>
       </header>
+      <SeriesNav current={article} articles={seriesArticles} />
       <article className="prose-article mt-12">
         <MdxContent source={article.content} />
       </article>
+      <SeriesNav current={article} articles={seriesArticles} />
       {related.length > 0 ? (
         <aside className="mx-auto mt-16 max-w-[720px] border-t border-border pt-10">
           <h2 className="font-display text-xl tracking-tight">Related</h2>

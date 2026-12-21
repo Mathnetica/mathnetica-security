@@ -18,6 +18,7 @@
 ### Optional
 
 - `updatedAt`, `featured`, `image`, `imageAlt`, `sources`, `seoTitle`, `seoDescription`
+- `series`, `seriesTitle`, `seriesOrder`, `seriesPart` for multi-article research series
 
 ## Reading time
 

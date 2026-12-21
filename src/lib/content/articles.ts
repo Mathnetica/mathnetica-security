@@ -32,10 +32,15 @@ function readArticlesFromDisk(): Article[] {
     });
   }
 
-  return articles.sort(
-    (a, b) =>
-      new Date(b.publishedAt).getTime() - new Date(a.publishedAt).getTime(),
-  );
+  return articles.sort((a, b) => {
+    const dateDelta =
+      new Date(b.publishedAt).getTime() - new Date(a.publishedAt).getTime();
+    if (dateDelta !== 0) return dateDelta;
+    if (a.series && a.series === b.series) {
+      return (a.seriesOrder ?? 0) - (b.seriesOrder ?? 0);
+    }
+    return a.title.localeCompare(b.title);
+  });
 }
 
 /** All on-disk articles, optionally including drafts. */
@@ -80,16 +85,29 @@ export function getArticlesByTopic(topic: TopicSlug) {
   return getPublishedArticles().filter((a) => a.tags.includes(topic));
 }
 
+export function getSeriesArticles(series: string) {
+  return getPublishedArticles()
+    .filter((article) => article.series === series)
+    .sort((a, b) => (a.seriesOrder ?? 0) - (b.seriesOrder ?? 0));
+}
+
 export function getRelatedArticles(slug: string, limit = 3) {
   const current = getArticleBySlug(slug);
   if (!current) return [];
-  return getPublishedArticles()
-    .filter((a) => a.slug !== slug)
+  const published = getPublishedArticles().filter((a) => a.slug !== slug);
+  const seriesPeers = current.series
+    ? published
+        .filter((a) => a.series === current.series)
+        .sort((a, b) => (a.seriesOrder ?? 0) - (b.seriesOrder ?? 0))
+    : [];
+  const remainder = published
+    .filter((a) => a.series !== current.series)
     .map((a) => ({
       article: a,
       score: a.tags.filter((t) => current.tags.includes(t)).length,
     }))
     .sort((a, b) => b.score - a.score)
-    .slice(0, limit)
     .map((x) => x.article);
+
+  return [...seriesPeers, ...remainder].slice(0, limit);
 }

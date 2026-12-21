@@ -72,5 +72,13 @@ export function articleJsonLd(article: Article) {
       url: siteConfig.url,
     },
     mainEntityOfPage: `${siteConfig.url}/intelligence/${article.slug}`,
+    ...(article.seriesTitle
+      ? {
+          isPartOf: {
+            "@type": "CreativeWorkSeries",
+            name: article.seriesTitle,
+          },
+        }
+      : {}),
   };
 }

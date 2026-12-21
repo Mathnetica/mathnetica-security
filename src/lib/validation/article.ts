@@ -30,6 +30,10 @@ export const articleFrontmatterSchema = z.object({
   canonicalUrl: z.string().url().optional(),
   seoTitle: z.string().optional(),
   seoDescription: z.string().optional(),
+  series: z.string().min(1).optional(),
+  seriesTitle: z.string().min(1).optional(),
+  seriesOrder: z.number().int().positive().optional(),
+  seriesPart: z.string().min(1).optional(),
 });
 
 export type ArticleFrontmatterInput = z.infer<typeof articleFrontmatterSchema>;
