@@ -241,7 +241,7 @@ export function SiteHeader() {
                   <div key={section.title} className="border-b border-border">
                     <button
                       type="button"
-                      className="font-display flex min-h-11 w-full items-center justify-between py-4 text-left text-base"
+                      className="font-display flex min-h-12 w-full items-center justify-between py-4 text-left text-lg"
                       aria-expanded={expanded}
                       onClick={() =>
                         setMobileExpanded(expanded ? null : section.title)
@@ -262,7 +262,7 @@ export function SiteHeader() {
                           <li>
                             <Link
                               href={section.featured.href}
-                              className="block min-h-11 py-2 text-sm text-foreground hover:text-primary"
+                              className="block min-h-11 py-2 text-base text-foreground hover:text-primary"
                               onClick={() => setMobileOpen(false)}
                             >
                               Featured · {section.featured.title}
@@ -273,7 +273,7 @@ export function SiteHeader() {
                           <li key={`${item.href}-${item.title}`}>
                             <Link
                               href={item.href}
-                              className="block min-h-11 py-2 text-sm text-muted hover:text-foreground"
+                              className="block min-h-11 py-2 text-base text-muted hover:text-foreground"
                               onClick={() => setMobileOpen(false)}
                             >
                               {item.title}

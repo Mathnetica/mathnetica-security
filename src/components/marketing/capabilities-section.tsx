@@ -47,7 +47,7 @@ export function CapabilitiesSection() {
               <p className="text-label text-section-mint-fg/60">
                 Foundation · {foundation.number}
               </p>
-              <p className="mt-3 font-mono text-[0.75rem] tracking-[0.08em] text-section-mint-fg/45 uppercase">
+              <p className="mt-3 font-mono text-[0.8125rem] tracking-[0.08em] text-section-mint-fg/45 uppercase md:text-[0.75rem]">
                 Quantum era
               </p>
             </div>
@@ -58,7 +58,7 @@ export function CapabilitiesSection() {
               <p className="mt-4 max-w-xl text-[1.0625rem] leading-[1.65] text-section-mint-fg/75">
                 {foundation.description}
               </p>
-              <span className="mt-6 inline-flex items-center gap-1 font-mono text-[0.75rem] tracking-[0.1em] uppercase text-section-mint-fg">
+              <span className="mt-6 inline-flex items-center gap-1 font-mono text-[0.8125rem] tracking-[0.1em] uppercase text-section-mint-fg md:text-[0.75rem]">
                 Open capability
                 <ArrowUpRight className="h-3.5 w-3.5" />
               </span>
@@ -75,13 +75,13 @@ export function CapabilitiesSection() {
               href={`/capabilities/${capability.slug}`}
               className="group grid gap-3 px-5 py-6 transition-colors sm:px-7 md:grid-cols-12 md:items-baseline md:gap-4 lg:px-8 lg:py-7"
             >
-              <span className="font-mono text-[0.75rem] tracking-[0.08em] text-muted md:col-span-1">
+              <span className="font-mono text-[0.8125rem] tracking-[0.08em] text-muted md:col-span-1 md:text-[0.75rem]">
                 {capability.number}
               </span>
               <span className="font-display text-[1.0625rem] tracking-[-0.02em] group-hover:text-primary md:col-span-4 md:text-lg">
                 {capability.title}
               </span>
-              <span className="text-[0.9375rem] leading-relaxed text-muted md:col-span-6">
+              <span className="text-base leading-relaxed text-muted md:col-span-6 md:text-[0.9375rem]">
                 {capability.summary}
               </span>
               <span className="hidden justify-end md:col-span-1 md:flex">

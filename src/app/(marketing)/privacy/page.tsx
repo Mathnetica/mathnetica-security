@@ -26,16 +26,17 @@ export default function PrivacyPage() {
         </p>
         <h2>Analytics</h2>
         <p>
-          External analytics are disabled by default. If enabled in a future
-          deployment (for example Plausible), only privacy-conscious, aggregated
-          metrics will be collected. See the cookie policy for consent details.
+          Google Tag Manager may load on this site. Analytics storage stays off
+          until you opt in via the cookie banner. With consent, Google may
+          collect aggregated usage metrics. See the cookie policy for consent
+          details.
         </p>
         <h2>Contact</h2>
         <p>
           Privacy questions:{" "}
           <a href={`mailto:${siteConfig.email}`}>{siteConfig.email}</a>.
         </p>
-        <p className="text-xs">Last updated: 18 December 2026.</p>
+        <p className="text-xs">Last updated: 21 December 2026.</p>
       </Container>
     </>
   );

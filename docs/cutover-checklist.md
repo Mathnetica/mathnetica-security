@@ -10,9 +10,9 @@ Cookie consent on the old site allows optional analytics, but no provider script
 
 ### New site
 
-- GTM: `ConsentGatedGoogleTagManager` in root layout (`GTM-5VX82WZW`)
+- GTM: Google tag in root layout (`GTM-5VX82WZW`)
 - Set `NEXT_PUBLIC_GTM_ID=GTM-5VX82WZW` on Vercel (and locally via `.env.local`)
-- Loads only after analytics cookie consent
+- Tag is detectable on page load; analytics storage waits for cookie consent
 - Optional Plausible adapter: `src/lib/analytics/index.ts` (still env-gated; see `docs/analytics.md`)
 - Cookie banner already exists
 

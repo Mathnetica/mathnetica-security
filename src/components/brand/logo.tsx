@@ -6,7 +6,7 @@ export function Logo({ className }: { className?: string }) {
     <Link
       href="/"
       className={cn(
-        "font-mono text-[0.8125rem] font-medium tracking-[0.16em] text-foreground uppercase",
+        "font-mono text-[0.9375rem] font-medium tracking-[0.14em] text-foreground uppercase lg:text-[0.8125rem] lg:tracking-[0.16em]",
         className,
       )}
       aria-label="Mathnetica home"

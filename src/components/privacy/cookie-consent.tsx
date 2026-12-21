@@ -57,7 +57,7 @@ export function CookieConsent() {
       <h2 id={titleId} className="font-display text-[1.05rem] font-medium tracking-tight">
         Cookies
       </h2>
-      <p className="mt-2.5 text-[0.8125rem] leading-relaxed text-muted">
+      <p className="mt-2.5 text-[0.9375rem] leading-relaxed text-muted sm:text-[0.8125rem]">
         We use essential cookies to run this site and remember your preferences.
         Optional analytics cookies are used only with your consent. See our{" "}
         <Link

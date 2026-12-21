@@ -21,9 +21,9 @@ export default function CookiesPage() {
         </p>
         <h2 id="settings">Cookie settings</h2>
         <p>
-          You can manage optional analytics consent at any time. Analytics stay
-          off until you opt in — and only send data when an analytics provider is
-          configured.
+          You can manage optional analytics consent at any time. Google Tag
+          Manager may load on each page, but analytics cookies and storage stay
+          off until you opt in.
         </p>
         <p>
           <CookieSettingsButton className="text-sm text-foreground underline underline-offset-4" />
@@ -33,7 +33,7 @@ export default function CookiesPage() {
           <code>next-themes</code> and is not used for advertising.
         </p>
         <p className="text-xs">
-          Last updated: 18 December 2026.
+          Last updated: 21 December 2026.
         </p>
       </Container>
     </>

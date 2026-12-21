@@ -47,7 +47,7 @@ export function ResearchSection() {
             </div>
             <Link
               href="/research/post-quantum-cryptography"
-              className="font-mono inline-flex shrink-0 items-center gap-1 text-[0.75rem] tracking-[0.1em] uppercase hover:text-primary"
+              className="font-mono inline-flex shrink-0 items-center gap-1 text-[0.8125rem] tracking-[0.1em] uppercase hover:text-primary md:text-[0.75rem]"
             >
               Read brief
               <ArrowUpRight className="h-3.5 w-3.5" />

@@ -23,7 +23,7 @@ export function FigureMeta({
     >
       <p
         className={cn(
-          "font-mono text-[0.75rem] tracking-[0.08em] uppercase",
+          "font-mono text-[0.8125rem] tracking-[0.08em] uppercase md:text-[0.75rem]",
           invert ? "text-section-graphite-fg/70" : "text-muted",
         )}
       >
@@ -36,7 +36,7 @@ export function FigureMeta({
       {meta ? (
         <p
           className={cn(
-            "font-mono text-[0.75rem] tracking-[0.06em]",
+            "font-mono text-[0.8125rem] tracking-[0.06em] md:text-[0.75rem]",
             invert ? "text-section-graphite-fg/55" : "text-muted",
           )}
         >

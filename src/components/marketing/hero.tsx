@@ -14,7 +14,7 @@ export function Hero() {
           <h1 className="text-display-hero max-w-[14ch] text-[clamp(2.75rem,5.5vw,6rem)] text-foreground">
             {siteConfig.headline}
           </h1>
-          <p className="mt-5 font-mono text-[0.75rem] tracking-[0.14em] text-muted uppercase">
+          <p className="mt-5 font-mono text-[0.8125rem] tracking-[0.12em] text-muted uppercase md:text-[0.75rem] md:tracking-[0.14em]">
             {siteConfig.heroLocation}
           </p>
         </div>

@@ -66,7 +66,7 @@ export default function PartnershipsPage() {
                       {domain.focus.map((item) => (
                         <li
                           key={item}
-                          className="font-mono text-[0.75rem] tracking-[0.04em] text-muted"
+                          className="font-mono text-[0.8125rem] tracking-[0.04em] text-muted md:text-[0.75rem]"
                         >
                           — {item}
                         </li>

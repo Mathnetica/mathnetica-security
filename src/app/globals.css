@@ -80,6 +80,8 @@
 
   html {
     scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -275,5 +277,34 @@
     padding: 1rem;
     font-family: var(--font-ibm-plex-mono), ui-monospace, monospace;
     font-size: 0.875rem;
+  }
+}
+
+/* Mobile readability: keep the editorial desktop scale, lift the tiny type. */
+@media (max-width: 767px) {
+  .text-label,
+  .text-meta {
+    font-size: 0.8125rem;
+    letter-spacing: 0.08em;
+  }
+
+  .text-body {
+    font-size: 1.125rem;
+    line-height: 1.7;
+  }
+
+  .prose-article {
+    font-size: 1.125rem;
+    line-height: 1.75;
+  }
+
+  .text-sm {
+    font-size: 1rem;
+    line-height: 1.55;
+  }
+
+  .text-xs {
+    font-size: 0.875rem;
+    line-height: 1.45;
   }
 }

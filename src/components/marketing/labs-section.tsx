@@ -34,7 +34,7 @@ export function LabsSection() {
               <h3 className="font-display text-xl tracking-[-0.02em] group-hover:text-primary">
                 {project.title}
               </h3>
-              <p className="mt-3 text-[0.9375rem] leading-relaxed text-muted">
+              <p className="mt-3 text-base leading-relaxed text-muted md:text-[0.9375rem]">
                 {project.summary}
               </p>
             </Link>

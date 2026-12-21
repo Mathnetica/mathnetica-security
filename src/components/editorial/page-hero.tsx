@@ -20,7 +20,7 @@ export function PageHero({
           </h1>
 
           {description ? (
-            <p className="max-w-md text-sm leading-relaxed text-muted lg:col-span-4 lg:col-start-9 lg:self-end">
+            <p className="max-w-md text-base leading-relaxed text-muted md:text-sm lg:col-span-4 lg:col-start-9 lg:self-end">
               {description}
             </p>
           ) : null}
