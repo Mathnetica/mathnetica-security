@@ -10,20 +10,11 @@ Cookie consent on the old site allows optional analytics, but no provider script
 
 ### New site
 
-- Adapter: `src/lib/analytics/index.ts` (Plausible, consent-gated)
-- Disabled until env is set (see `.env.example` / `docs/analytics.md`)
+- GTM: `ConsentGatedGoogleTagManager` in root layout (`GTM-5VX82WZW`)
+- Set `NEXT_PUBLIC_GTM_ID=GTM-5VX82WZW` on Vercel (and locally via `.env.local`)
+- Loads only after analytics cookie consent
+- Optional Plausible adapter: `src/lib/analytics/index.ts` (still env-gated; see `docs/analytics.md`)
 - Cookie banner already exists
-
-If you want analytics after cutover:
-
-1. Create a Plausible site for `mathnetica.com` (preferred, matches privacy docs), **or** add GA4 later as a separate adapter.
-2. Set on Vercel:
-   - `NEXT_PUBLIC_ANALYTICS_PROVIDER=plausible`
-   - `NEXT_PUBLIC_PLAUSIBLE_DOMAIN=mathnetica.com`
-3. Add a small Plausible `<script>` loader in the root layout (currently the adapter expects `window.plausible` but does not inject the script yet).
-4. Keep consent-gated behaviour for EU/EEA.
-
-Do **not** invent a Google Analytics ID — check Google Search Console / Analytics accounts manually if something was configured only via DNS/tag manager outside the repo.
 
 ## Canonical domain
 

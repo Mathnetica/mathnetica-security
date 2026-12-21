@@ -1,10 +1,24 @@
 # Analytics configuration
 
-Preferred provider: **Plausible Analytics**.
+## Google Tag Manager
+
+GTM container loads via `@next/third-parties/google` in `src/components/privacy/google-tag-manager.tsx`, mounted from the root layout.
+
+Enable with:
+
+```
+NEXT_PUBLIC_GTM_ID=GTM-5VX82WZW
+```
+
+GTM is injected **only after** the visitor accepts analytics cookies (or enables analytics in cookie settings). Rejecting optional cookies keeps GTM unloaded.
+
+## Plausible (optional adapter)
+
+Preferred first-party event adapter when configured: **Plausible Analytics**.
 
 Adapter: `src/lib/analytics/index.ts`.
 
-Analytics remain **disabled** until:
+Plausible remains **disabled** until:
 
 ```
 NEXT_PUBLIC_ANALYTICS_PROVIDER=plausible

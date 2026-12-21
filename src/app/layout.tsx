@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { IBM_Plex_Mono, Inter, Space_Grotesk } from "next/font/google";
 import { ThemeProvider } from "@/components/layout/theme-provider";
+import { ConsentGatedGoogleTagManager } from "@/components/privacy/google-tag-manager";
 import { createMetadata } from "@/lib/seo/metadata";
 import { organizationJsonLd, websiteJsonLd } from "@/lib/seo/json-ld";
 import "./globals.css";
@@ -56,6 +57,7 @@ export default function RootLayout({
       </head>
       <body className="flex min-h-full flex-col">
         <ThemeProvider>{children}</ThemeProvider>
+        <ConsentGatedGoogleTagManager />
       </body>
     </html>
   );
